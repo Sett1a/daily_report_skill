@@ -1,0 +1,1 @@
+"""Daily report skill package."""
