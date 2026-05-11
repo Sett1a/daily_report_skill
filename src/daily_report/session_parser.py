@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import date, datetime
 import json
 from pathlib import Path
 
@@ -26,3 +27,8 @@ def parse_transcript(path: Path) -> ParsedTranscript:
             continue
         parsed.events.append(TranscriptEvent(payload=payload))
     return parsed
+
+
+def event_is_on_date(payload: dict, target_date: date) -> bool:
+    timestamp = datetime.fromisoformat(payload["timestamp"].replace("Z", "+00:00"))
+    return timestamp.date() == target_date
