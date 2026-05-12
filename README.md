@@ -27,7 +27,7 @@ python -m venv .venv
     "daily_report_dir": "日报"
   },
   "claude": {
-    "config_dir": "C:/Users/you/.claude"
+    "config_dir": "C:/Users/you/.claude/projects"
   }
 }
 ```
