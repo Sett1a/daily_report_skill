@@ -1,12 +1,19 @@
 from pathlib import Path
 import subprocess
+import tempfile
+from uuid import uuid4
 
 from daily_report.git_collector import summarize_git_activity
 
 
-def test_summarize_git_activity_reports_non_repo(tmp_path: Path):
-    summary = summarize_git_activity(tmp_path, target_date="2026-05-11")
-    assert summary.is_git_repo is False
+def test_summarize_git_activity_reports_non_repo():
+    non_repo_root = Path(tempfile.gettempdir()) / f"daily-report-non-repo-{uuid4().hex}"
+    non_repo_root.mkdir(parents=True)
+    try:
+        summary = summarize_git_activity(non_repo_root, target_date="2026-05-11")
+        assert summary.is_git_repo is False
+    finally:
+        non_repo_root.rmdir()
 
 
 def test_summarize_git_activity_collects_target_date_commit(tmp_path: Path):

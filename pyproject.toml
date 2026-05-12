@@ -12,3 +12,5 @@ daily-report = "daily_report.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--basetemp=.tmp_pytest"
+cache_dir = ".tmp_pytest_cache"

@@ -23,7 +23,7 @@ class AppConfig:
 
 
 def load_config(path: Path) -> AppConfig:
-    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload = json.loads(path.read_text(encoding="utf-8-sig"))
     return AppConfig(
         obsidian=ObsidianConfig(**payload["obsidian"]),
         claude=ClaudeConfig(**payload["claude"]),
